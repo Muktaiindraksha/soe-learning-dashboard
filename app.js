@@ -400,9 +400,9 @@ function radar(){
  const N=SKILLS.length,cx=160,cy=150,R=110;const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
  const rings=[.25,.5,.75,1].map(f=>`<polygon points="${SKILLS.map((s,i)=>pt(i,R*f).join(",")).join(" ")}" fill="none" stroke="var(--border)"/>`).join("");
  const poly=SKILLS.map((s,i)=>pt(i,R*Math.max(.03,(S.skills[s.k]||0)/15)).join(",")).join(" ");
- return `<svg class="radar" viewBox="0 0 320 300" style="width:100%;max-width:380px;display:block;margin:auto">${rings}${SKILLS.map((s,i)=>{const [x,y]=pt(i,R);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--border)"/>`}).join("")}
+ return `<svg class="radar" viewBox="-50 0 420 300" style="width:100%;max-width:440px;display:block;margin:auto">${rings}${SKILLS.map((s,i)=>{const [x,y]=pt(i,R);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--border)"/>`}).join("")}
  <polygon points="${poly}" fill="rgba(124,58,237,.3)" stroke="#7c3aed" stroke-width="3"/>
- ${SKILLS.map((s,i)=>{const [x,y]=pt(i,R+24);return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${s.e} ${s.n.split(" ")[0]}</text>`}).join("")}</svg>`;
+ ${SKILLS.map((s,i)=>{const [x,y]=pt(i,R+24);return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${s.e} ${s.n}</text>`}).join("")}</svg>`;
 }
 const stageOf=v=>SKILL_STAGES.find(s=>v<=s.to).n;
 function vSkills(){
